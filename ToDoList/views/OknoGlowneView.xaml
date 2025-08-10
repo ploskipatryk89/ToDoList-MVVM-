@@ -1,0 +1,171 @@
+﻿<Window
+    x:Class="ToDoList.views.OknoGlowneView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:ToDoList.views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="OknoGlowneView"
+    Width="1000"
+    Height="700"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None"
+    mc:Ignorable="d">
+    <Grid>
+        <DockPanel>
+            <Grid
+                Height="80"
+                Background="#F8F8F8"
+                DockPanel.Dock="Top">
+                <StackPanel
+                    Height="30"
+                    Margin="60,0,20,0"
+                    Orientation="Horizontal">
+                    <Image Source="/image/logo.png" />
+
+                    <Border
+                        Width="600"
+                        Height="30"
+                        Margin="100,0,50,0"
+                        Background="White"
+                        CornerRadius="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!--  Pole wyszukiwania + placeholder  -->
+                            <Grid Grid.Column="0">
+                                <TextBox
+                                    Margin="5,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    BorderThickness="0" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="Gray"
+                                    IsHitTestVisible="False"
+                                    Text="Szukaj" />
+                            </Grid>
+
+                            <!--  Przycisk po prawej z ikoną  -->
+                            <Button
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                Margin="5,0,0,0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand">
+                                <Image Source="/image/szukaj.png" Stretch="Uniform" />
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <Button
+                        x:Name="powiadomieniaBtn"
+                        Width="30"
+                        Height=" 30"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand">
+                        <Image Source="/image/powiadomienie.png" Stretch="Uniform" />
+                    </Button>
+
+                    <StackPanel Margin="100,0,0,0">
+                        <TextBlock Text="{Binding DzienTygodniaTekst}" />
+                        <TextBlock Foreground="Blue" Text="{Binding DataTekst}" />
+                    </StackPanel>
+
+                </StackPanel>
+            </Grid>
+
+
+            <Grid Background="#F5F8FF">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="4*" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Grid.Column="0"
+                    Margin="0,60,0,0"
+                    Background="#FF6767"
+                    CornerRadius="0,10,10,0"
+                    Cursor="">
+                    <StackPanel Margin="5,20,5,0" HorizontalAlignment="Center">
+
+                        <Ellipse
+                            Width="100"
+                            Height="100"
+                            Margin="0,-80,0,5"
+                            Stroke="Transparent">
+                            <Ellipse.Fill>
+                                <ImageBrush ImageSource="/image/avatar.png" Stretch="UniformToFill" />
+                            </Ellipse.Fill>
+                        </Ellipse>
+
+
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="{Binding PelnaNazwa}" />
+                        <TextBlock
+                            Margin="0,0,0,20"
+                            HorizontalAlignment="Center"
+                            FontSize="12"
+                            Foreground="White"
+                            Text="{Binding Email}" />
+
+                        <StackPanel VerticalAlignment="Top">
+                            <ItemsControl ItemsSource="{Binding MenuItems}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Command="{Binding ClickCommand}" Style="{StaticResource MenuItemStyle}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <Button
+                                Margin="0,100,0,0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Command="{Binding WylogujCommand}"
+                                Cursor="Hand">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="4*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Image
+                                        Width=" 30"
+                                        Height=" 30"
+                                        Source="/image/wyloguj.png" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Margin="30,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Background="Transparent"
+                                        FontSize="14"
+                                        FontWeight="Bold"
+                                        Foreground="White"
+                                        Text="Wyloguj się" />
+                                </Grid>
+                            </Button>
+                        </StackPanel>
+
+
+
+
+
+                    </StackPanel>
+                </Border>
+                <ContentControl Content="{Binding AktualnyWidok}" Grid.Column="1" Margin="10,0,10,0"/>
+            </Grid>
+        </DockPanel>
+    </Grid>
+</Window>

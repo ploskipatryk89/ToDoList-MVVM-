@@ -1,0 +1,119 @@
+﻿<UserControl
+    x:Class="ToDoList.views.SzczegolyZadaniaView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="900"
+    d:DesignWidth="350"
+    Background="Transparent"
+    mc:Ignorable="d">
+
+    <Grid Margin="10">
+
+        <!--  Definicja 2 wierszy: 1) auto dopasowanie do zawartości  2) reszta miejsca (gwiazdka)  -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <!--  Treść  -->
+            <RowDefinition Height="Auto" />
+            <!--  Stopka z przyciskami  -->
+        </Grid.RowDefinitions>
+
+        <!--  Zawartość (tekst itd.)  -->
+        <StackPanel Grid.Row="0">
+
+            <!--  Górny blok wyśrodkowany  -->
+            <StackPanel Margin="0,0,0,10" HorizontalAlignment="Center">
+                <TextBlock
+                    Margin="0,0,0,5"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Text="{Binding Tytul}"
+                    TextAlignment="Center" />
+
+                <StackPanel
+                    Margin="0,0,0,5"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+                    <TextBlock FontWeight="Bold" Text="Priorytet: " />
+                    <TextBlock Text="{Binding Priorytet}" />
+                </StackPanel>
+
+                <StackPanel
+                    Margin="0,0,0,5"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+                    <TextBlock FontWeight="Bold" Text="Status: " />
+                    <TextBlock Text="{Binding Status}" />
+                </StackPanel>
+
+                <StackPanel
+                    Margin="0,0,0,5"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+                    <TextBlock FontWeight="Bold" Text="Dodano: " />
+                    <TextBlock Text="{Binding DataDodania, StringFormat=d}" />
+                </StackPanel>
+            </StackPanel>
+
+            <!--  Pod spodem: etykiety i wartości obok siebie  -->
+            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                <TextBlock
+                    Width="120"
+                    FontWeight="Bold"
+                    Text="Tytuł dokumentu: " />
+                <TextBlock Text="{Binding Tytul}" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                <TextBlock
+                    Width="120"
+                    FontWeight="Bold"
+                    Text="Krótki opis: " />
+                <TextBlock
+                    Width="200"
+                    Text="{Binding KrotkiOpis}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!--  Szczegółowy opis  -->
+            <TextBlock
+                Margin="0,0,0,5"
+                FontWeight="Bold"
+                Text="Szczegółowy opis:" />
+            <TextBlock
+                Margin="0,0,0,20"
+                Text="{Binding SzczegolowOpis}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!--  Stopka z przyciskami, zawsze na dole  -->
+        <StackPanel
+            Grid.Row="1"
+            Margin="0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                Width="40"
+                Height="40"
+                Margin="0,0,10,0"
+                Background="Transparent"
+                BorderThickness="0"
+                Command="{Binding UsunCommand}"
+                Cursor="Hand">
+                <Image Source="/image/usun.png" />
+            </Button>
+            <Button
+                Width="40"
+                Height="40"
+                Background="Transparent"
+                BorderThickness="0"
+                Command="{Binding EdytujCommand}"
+                Cursor="Hand">
+                <Image Source="/image/edytuj.png" />
+            </Button>
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>
